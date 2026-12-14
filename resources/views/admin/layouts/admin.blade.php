@@ -25,6 +25,7 @@
     <!-- Styles -->
     @vite('resources/sass/admin/admin.scss')
     @stack('styles')
+    <link href="{{ asset('assets/uploader/uploader.css') }}?v={{ @filemtime(public_path('assets/uploader/uploader.css')) }}" rel="stylesheet">
 
 </head>
 <body @if(dark_theme()) data-bs-theme="dark" @endif>
@@ -465,6 +466,7 @@
 </form>
 
 @stack('footer-scripts')
+<script src="{{ asset('assets/uploader/uploader.js') }}?v={{ @filemtime(public_path('assets/uploader/uploader.js')) }}" defer></script>
 
 </body>
 </html>

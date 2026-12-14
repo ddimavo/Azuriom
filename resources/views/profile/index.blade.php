@@ -251,7 +251,19 @@
             </div>
         @endif
 
-        @if(setting('users.money_transfer'))
+        @if(Route::has('economy.wallet.index'))
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="card-title">{{ trans('economy::messages.transfer.title') }}</h2>
+                        <p class="text-body-secondary">{{ trans('economy::messages.transfer.lead') }}</p>
+                        <a class="btn btn-primary" href="{{ route('economy.transfer.index') }}">
+                            <i class="bi bi-send"></i> {{ trans('economy::messages.wallet.transfer') }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        @elseif(setting('users.money_transfer'))
             <div class="col-md-6">
                 <div class="card">
                     <div class="card-body">

@@ -40,7 +40,7 @@ class MinecraftOfflineGame extends AbstractMinecraftGame
         });
         $uuid = $factory->uuid3(Uuid::NIL, 'OfflinePlayer:'.$name)->toString();
 
-        return Str::remove('-', $uuid);
+return $uuid;
     }
 
     public function getUserName(User $user): ?string

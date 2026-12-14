@@ -115,7 +115,7 @@ class ServerController extends Controller
             'email' => ['sometimes', 'nullable', 'max:100', 'unique:users'],
             'game_id' => ['required', 'string', 'max:100', 'unique:users'],
             'password' => ['sometimes', 'string'],
-            'ip' => ['sometimes', 'exclude', 'nullable'],
+            'ip' => ['sometimes', 'nullable'],
         ]);
 
         $name = $request->input('name');
@@ -128,7 +128,7 @@ class ServerController extends Controller
         }
 
         $user = User::forceCreate([
-            ...$data,
+            ...Arr::except($data, 'ip'),
             'email' => $request->input('email'),
             'password' => $request->input('password', Str::random(32)),
             'last_login_ip' => $request->input('ip'),
@@ -203,7 +203,7 @@ class ServerController extends Controller
     public function addMoney(Request $request, User $user)
     {
         return $this->editMoney($request, $user, function (float $amount) use ($user) {
-            $user->increment('money', $amount);
+            $user->addMoney($amount);
         });
     }
 
@@ -215,7 +215,7 @@ class ServerController extends Controller
     public function removeMoney(Request $request, User $user)
     {
         return $this->editMoney($request, $user, function (float $amount) use ($user) {
-            $user->decrement('money', min($amount, $user->money));
+            $user->removeMoney(min($amount, $user->money));
         });
     }
 
