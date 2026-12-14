@@ -1,6 +1,6 @@
 # NimbusMC changes
 
-Applied on top of Azuriom 1.2.13.
+Applied on top of Azuriom 1.2.14.
 
 - Offline Minecraft UUID keeps dashes.
 - Server API money endpoints use the Nimbus Economy service when available.
